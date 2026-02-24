@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS — Sacre as a Service | Service Québécois de Jurons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-quebec: #003DA5;
+            --bleu-fonce: #001F54;
+            --bleu-ciel: #4A90D9;
+            --blanc: #FFFFFF;
+            --neige: #F7F9FC;
+            --gris-doux: #E8ECF2;
+            --or-accent: #C9A227;
+            --rouge-erable: #BF0A30;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--neige);
+            color: var(--bleu-fonce);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Fleur-de-lis pattern background */
+        .fleur-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23003DA5' d='M30 5c-2 0-3 2-3 4v8c-4-3-8-4-10-2-2 2-1 6 2 10h-8c-2 0-4 1-4 3s2 3 4 3h8c-3 4-4 8-2 10 2 2 6 1 10-2v8c0 2 1 4 3 4s3-2 3-4v-8c4 3 8 4 10 2 2-2 1-6-2-10h8c2 0 4-1 4-3s-2-3-4-3h-8c3-4 4-8 2-10-2-2-6-1-10 2V9c0-2-1-4-3-4z'/%3E%3C/svg%3E");
+            background-size: 80px 80px;
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--bleu-quebec) 0%, var(--bleu-fonce) 100%);
+            color: var(--blanc);
+            padding: 1rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23FFFFFF' fill-opacity='0.05' d='M30 5c-2 0-3 2-3 4v8c-4-3-8-4-10-2-2 2-1 6 2 10h-8c-2 0-4 1-4 3s2 3 4 3h8c-3 4-4 8-2 10 2 2 6 1 10-2v8c0 2 1 4 3 4s3-2 3-4v-8c4 3 8 4 10 2 2-2 1-6-2-10h8c2 0 4-1 4-3s-2-3-4-3h-8c3-4 4-8 2-10-2-2-6-1-10 2V9c0-2-1-4-3-4z'/%3E%3C/svg%3E");
+            background-size: 50px 50px;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, var(--bleu-fonce) 0%, var(--bleu-quebec) 50%, var(--bleu-ciel) 100%);
+            color: var(--blanc);
+            padding: 5rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--neige);
+            border-radius: 50% 50% 0 0;
+            transform: scaleX(1.5);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-fleur {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 1.2rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-top: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Demo Section */
+        .demo-card {
+            background: var(--blanc);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0, 61, 165, 0.08);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gris-doux);
+        }
+
+        .demo-card h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--bleu-quebec);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .demo-card h2::before {
+            content: '⚜';
+            font-size: 1.2rem;
+            color: var(--or-accent);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--bleu-fonce);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--gris-doux);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--bleu-fonce);
+            background: var(--blanc);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--bleu-quebec);
+            box-shadow: 0 0 0 3px rgba(0, 61, 165, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--bleu-quebec);
+            color: var(--blanc);
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--bleu-fonce);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--neige);
+            color: var(--bleu-quebec);
+            border: 2px solid var(--gris-doux);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--bleu-quebec);
+            background: var(--blanc);
+        }
+
+        /* Result Display */
+        .sacre-result {
+            background: linear-gradient(135deg, var(--bleu-quebec) 0%, var(--bleu-fonce) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sacre-result::before,
+        .sacre-result::after {
+            content: '⚜';
+            position: absolute;
+            font-size: 6rem;
+            opacity: 0.05;
+            color: var(--blanc);
+        }
+
+        .sacre-result::before {
+            top: -1rem;
+            left: -1rem;
+        }
+
+        .sacre-result::after {
+            bottom: -1rem;
+            right: -1rem;
+        }
+
+        .http-code-display {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--blanc);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sacre-text {
+            font-size: 1.5rem;
+            color: var(--blanc);
+            font-weight: 400;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* JSON Output */
+        .json-output {
+            background: var(--bleu-fonce);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .json-output pre {
+            font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #7DD3FC;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0;
+        }
+
+        .json-output .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--blanc);
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .json-output .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Quick Examples Grid */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .example-btn {
+            background: var(--blanc);
+            border: 2px solid var(--gris-doux);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .example-btn:hover {
+            border-color: var(--bleu-quebec);
+            background: rgba(0, 61, 165, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .example-btn .code {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--bleu-quebec);
+        }
+
+        .example-btn .label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* API Section */
+        .api-section h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--bleu-quebec);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .api-section h2::before {
+            content: '⚜';
+            font-size: 1.2rem;
+            color: var(--or-accent);
+        }
+
+        .endpoint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .endpoint {
+            background: var(--blanc);
+            border: 1px solid var(--gris-doux);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .endpoint .method {
+            background: var(--bleu-quebec);
+            color: var(--blanc);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .endpoint code {
+            font-family: 'SF Mono', 'Monaco', monospace;
+            font-size: 0.9rem;
+            color: var(--bleu-fonce);
+            background: var(--neige);
+            padding: 0.35rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .endpoint .desc {
+            color: #666;
+            font-size: 0.85rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Intensity Legend */
+        .intensity-legend {
+            background: var(--blanc);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--gris-doux);
+        }
+
+        .intensity-legend h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--bleu-quebec);
+            margin-bottom: 1rem;
+        }
+
+        .intensity-levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .intensity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .intensity-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--blanc);
+        }
+
+        .intensity-badge.level-1 { background: var(--bleu-ciel); }
+        .intensity-badge.level-2 { background: var(--bleu-quebec); }
+        .intensity-badge.level-3 { background: var(--bleu-fonce); }
+        .intensity-badge.level-4 { background: var(--rouge-erable); }
+
+        .intensity-info .name {
+            font-weight: 600;
+            color: var(--bleu-fonce);
+            font-size: 0.9rem;
+        }
+
+        .intensity-info .example {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bleu-fonce);
+            color: var(--blanc);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23FFFFFF' fill-opacity='0.03' d='M30 5c-2 0-3 2-3 4v8c-4-3-8-4-10-2-2 2-1 6 2 10h-8c-2 0-4 1-4 3s2 3 4 3h8c-3 4-4 8-2 10 2 2 6 1 10-2v8c0 2 1 4 3 4s3-2 3-4v-8c4 3 8 4 10 2 2-2 1-6-2-10h8c2 0 4-1 4-3s-2-3-4-3h-8c3-4 4-8 2-10-2-2-6-1-10 2V9c0-2-1-4-3-4z'/%3E%3C/svg%3E");
+            background-size: 60px 60px;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-fleur {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--bleu-ciel);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-motto {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .http-code-display {
+                font-size: 3.5rem;
+            }
+
+            .sacre-text {
+                font-size: 1.2rem;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+
+            .demo-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fleur-pattern"></div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚜</span>
+                <span class="logo-text">Sacre as a Service</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#essayer">Essayer</a></li>
+                    <li><a href="#api">API</a></li>
+                    <li><a href="#about">À propos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-fleur">⚜</div>
+            <h1>
+                SaaS
+                <span>Sacre as a Service</span>
+            </h1>
+            <p class="hero-tagline">Les codes d'erreur HTTP méritent des jurons québécois authentiques</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="essayer" class="demo-card">
+            <h2>Essayez-le</h2>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="errorCode">Code HTTP</label>
+                    <input type="number" id="errorCode" placeholder="404" min="100" max="599" value="404">
+                </div>
+                <div class="input-group">
+                    <label for="intensity">Intensité</label>
+                    <select id="intensity">
+                        <option value="1">Doux (câline)</option>
+                        <option value="2" selected>Moyen (tabarnouche)</option>
+                        <option value="3">Épicé (tabarnak)</option>
+                        <option value="4">Nucléaire (chaîne complète)</option>
+                    </select>
+                </div>
+                <div class="input-group" style="display: flex; align-items: flex-end;">
+                    <button class="btn-primary" onclick="generateSacre()">
+                        <span>⚜</span> Sacrer!
+                    </button>
+                </div>
+            </div>
+
+            <div class="sacre-result">
+                <div class="http-code-display" id="displayCode">404</div>
+                <div class="sacre-text" id="sacreText">Tabarnouche de page introuvable!</div>
+            </div>
+
+            <div class="json-output">
+                <button class="copy-btn" onclick="copyResult()">Copier</button>
+                <pre id="jsonResult">{
+    "code": 404,
+    "sacre": "Tabarnouche de page introuvable!",
+    "english": "Not Found",
+    "intensity": 2
+}</pre>
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--bleu-quebec); margin: 2rem 0 1rem;">Exemples rapides</h3>
+            <div class="examples-grid">
+                <div class="example-btn" onclick="tryCode(400)">
+                    <div class="code">400</div>
+                    <div class="label">Bad Request</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(401)">
+                    <div class="code">401</div>
+                    <div class="label">Unauthorized</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(403)">
+                    <div class="code">403</div>
+                    <div class="label">Forbidden</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(404)">
+                    <div class="code">404</div>
+                    <div class="label">Not Found</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(418)">
+                    <div class="code">418</div>
+                    <div class="label">I'm a Teapot</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(500)">
+                    <div class="code">500</div>
+                    <div class="label">Server Error</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(502)">
+                    <div class="code">502</div>
+                    <div class="label">Bad Gateway</div>
+                </div>
+                <div class="example-btn" onclick="tryCode(503)">
+                    <div class="code">503</div>
+                    <div class="label">Unavailable</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="api" class="demo-card api-section">
+            <h2>Points d'accès API</h2>
+            
+            <div class="endpoint-list">
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <code>/sacre</code>
+                    <span class="desc">Un sacre aléatoire pour votre journée</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <code>/sacre/{code}</code>
+                    <span class="desc">Sacre pour un code HTTP spécifique (ex: /sacre/404)</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <code>/sacre/{code}?intensity={1-4}</code>
+                    <span class="desc">Contrôler le piquant: 1=doux, 4=nucléaire</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <code>/chain?length={n}</code>
+                    <span class="desc">Générer une chaîne de n sacres connectés (style lorembarnak)</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method">GET</span>
+                    <code>/codes</code>
+                    <span class="desc">Liste de tous les codes HTTP supportés</span>
+                </div>
+            </div>
+
+            <div class="intensity-legend">
+                <h3>Niveaux d'intensité</h3>
+                <div class="intensity-levels">
+                    <div class="intensity-item">
+                        <div class="intensity-badge level-1">1</div>
+                        <div class="intensity-info">
+                            <div class="name">Doux</div>
+                            <div class="example">câline, tabarnouche, maudine</div>
+                        </div>
+                    </div>
+                    <div class="intensity-item">
+                        <div class="intensity-badge level-2">2</div>
+                        <div class="intensity-info">
+                            <div class="name">Moyen</div>
+                            <div class="example">câlisse, crisse, ostie</div>
+                        </div>
+                    </div>
+                    <div class="intensity-item">
+                        <div class="intensity-badge level-3">3</div>
+                        <div class="intensity-info">
+                            <div class="name">Épicé</div>
+                            <div class="example">tabarnak, saint-ciboire</div>
+                        </div>
+                    </div>
+                    <div class="intensity-item">
+                        <div class="intensity-badge level-4">4</div>
+                        <div class="intensity-info">
+                            <div class="name">Nucléaire</div>
+                            <div class="example">chaînes complètes avec extras</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-fleur">⚜ ⚜ ⚜</div>
+            <p>Par <a href="https://github.com/chrisvintinner" target="_blank">chrisvintinner</a></p>
+            <p>Inspiré par <a href="https://lorembarnak.com/en" target="_blank">Lorembarnak</a> et <a href="https://naas.isalman.dev/no" target="_blank">No as a Service</a></p>
+            <p>Un hommage humoristique à la riche tradition linguistique du Québec</p>
+            <p class="footer-motto">« Je me souviens... de mes erreurs HTTP »</p>
+        </div>
+    </footer>
+
+    <script>
+        async function generateSacre() {
+            const code = parseInt(document.getElementById('errorCode').value) || 404;
+            const intensity = parseInt(document.getElementById('intensity').value) || 2;
+            
+            try {
+                const res = await fetch(`/api/sacre/${code}?intensity=${intensity}`);
+                const result = await res.json();
+                
+                document.getElementById('displayCode').textContent = result.code;
+                document.getElementById('sacreText').textContent = result.sacre;
+                document.getElementById('jsonResult').textContent = JSON.stringify(result, null, 4);
+            } catch (e) {
+                document.getElementById('jsonResult').textContent = 'Erreur: ' + e.message;
+            }
+        }
+
+        function tryCode(code) {
+            document.getElementById('errorCode').value = code;
+            generateSacre();
+        }
+
+        function copyResult() {
+            const text = document.getElementById('jsonResult').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copié!';
+                setTimeout(() => btn.textContent = originalText, 2000);
+            });
+        }
+
+        // Generate initial sacre on load
+        generateSacre();
+    </script>
+</body>
+</html>

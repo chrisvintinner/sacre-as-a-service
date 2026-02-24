@@ -1,0 +1,17 @@
+{
+  "name": "sacre-as-a-service",
+  "version": "1.0.0",
+  "description": "Sacre as a Service - HTTP error codes with authentic Québécois profanity",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["quebec", "profanity", "humor", "http", "api"],
+  "author": "chrisvintinner",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
